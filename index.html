@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roadmap Coding Athenk: Belajar Dari Awal</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { margin: 0; padding: 0; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const CheckCircle2 = () => <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"/></svg>;
+        const Circle = () => <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" strokeWidth="2"/></svg>;
+        const Clock = () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" strokeWidth="2"/><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6l4 2"/></svg>;
+        const ExternalLink = () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>;
+
+        const CodingRoadmap = () => {
+            const [activeTab, setActiveTab] = useState('30');
+            const [progress, setProgress] = useState(() => {
+                const saved = localStorage.getItem('coding-progress');
+                return saved ? JSON.parse(saved) : {};
+            });
+
+            useEffect(() => {
+                localStorage.setItem('coding-progress', JSON.stringify(progress));
+            }, [progress]);
+
+            const roadmap30 = [
+                {
+                    week: "Minggu 1: Fondasi Web Development",
+                    topics: [
+                        { name: "HTML Dasar", time: "8 jam", link: "https://www.youtube.com/watch?v=pQN-pnXPaVg", desc: "Tag, struktur, form" },
+                        { name: "CSS Dasar", time: "8 jam", link: "https://www.youtube.com/watch?v=yfoY53QXEnI", desc: "Styling, layout, flexbox" },
+                        { name: "CSS Responsive", time: "6 jam", link: "https://www.youtube.com/watch?v=srvUrASNj0s", desc: "Media queries, mobile-first" },
+                        { name: "Git & GitHub", time: "4 jam", link: "https://www.youtube.com/watch?v=DVRQoVRzMIY", desc: "Version control basics" }
+                    ]
+                },
+                {
+                    week: "Minggu 2: JavaScript Fundamentals",
+                    topics: [
+                        { name: "JS Dasar", time: "10 jam", link: "https://www.youtube.com/watch?v=W6NZfCO5SIk", desc: "Variables, functions, loops" },
+                        { name: "DOM Manipulation", time: "8 jam", link: "https://www.youtube.com/watch?v=5fb2aPlgoys", desc: "Event handling, manipulasi elemen" },
+                        { name: "ES6+ Features", time: "6 jam", link: "https://www.youtube.com/watch?v=NCwa_xi0Uuc", desc: "Arrow functions, destructuring" },
+                        { name: "Project: To-Do App", time: "8 jam", link: "https://www.youtube.com/watch?v=Ttf3CEsEwMQ", desc: "Build simple CRUD app" }
+                    ]
+                },
+                {
+                    week: "Minggu 3: Framework & Backend Intro",
+                    topics: [
+                        { name: "Bootstrap/Tailwind", time: "6 jam", link: "https://www.youtube.com/watch?v=mr15Xzb1Ook", desc: "CSS framework untuk UI cepat" },
+                        { name: "React Basics", time: "10 jam", link: "https://www.youtube.com/watch?v=SqcY0GlETPk", desc: "Components, props, state" },
+                        { name: "React Hooks", time: "8 jam", link: "https://www.youtube.com/watch?v=O6P86uwfdR0", desc: "useState, useEffect" },
+                        { name: "API & Fetch", time: "6 jam", link: "https://www.youtube.com/watch?v=cuEtnrL9-H0", desc: "Consume REST APIs" }
+                    ]
+                },
+                {
+                    week: "Minggu 4: Portfolio & Job Ready",
+                    topics: [
+                        { name: "Node.js Basics", time: "8 jam", link: "https://www.youtube.com/watch?v=TlB_eWDSMt4", desc: "Setup server sederhana" },
+                        { name: "Database (MongoDB)", time: "6 jam", link: "https://www.youtube.com/watch?v=ofme2o29ngU", desc: "CRUD operations" },
+                        { name: "Project: Portfolio Website", time: "10 jam", link: "https://www.youtube.com/watch?v=ldwlOzRvYOU", desc: "Buat portfolio sendiri" },
+                        { name: "Deploy ke Netlify/Vercel", time: "4 jam", link: "https://www.youtube.com/watch?v=Q9n2mLqXFpU", desc: "Host website gratis" }
+                    ]
+                }
+            ];
+
+            const roadmap60 = [
+                {
+                    week: "Minggu 1-2: Web Fundamentals",
+                    topics: [
+                        { name: "HTML Complete", time: "12 jam", link: "https://www.youtube.com/watch?v=pQN-pnXPaVg", desc: "Semantic HTML, accessibility" },
+                        { name: "CSS Complete", time: "14 jam", link: "https://www.youtube.com/watch?v=yfoY53QXEnI", desc: "Grid, animations, preprocessor" },
+                        { name: "JavaScript Dasar", time: "16 jam", link: "https://www.youtube.com/watch?v=W6NZfCO5SIk", desc: "Syntax sampai functions" },
+                        { name: "Mini Projects", time: "8 jam", link: "https://www.youtube.com/watch?v=3PHXvlpOkf4", desc: "Calculator, timer, quiz app" }
+                    ]
+                },
+                {
+                    week: "Minggu 3-4: JavaScript Advanced",
+                    topics: [
+                        { name: "DOM & Events", time: "12 jam", link: "https://www.youtube.com/watch?v=5fb2aPlgoys", desc: "Manipulation & event handling" },
+                        { name: "Async JavaScript", time: "10 jam", link: "https://www.youtube.com/watch?v=PoRJizFvM7s", desc: "Promises, async/await" },
+                        { name: "OOP in JS", time: "8 jam", link: "https://www.youtube.com/watch?v=PFmuCDHHpwk", desc: "Classes, prototypes" },
+                        { name: "Project: Weather App", time: "10 jam", link: "https://www.youtube.com/watch?v=MIYQR-Ybrn4", desc: "API integration" }
+                    ]
+                },
+                {
+                    week: "Minggu 5-6: React & Modern Frontend",
+                    topics: [
+                        { name: "React Fundamentals", time: "14 jam", link: "https://www.youtube.com/watch?v=SqcY0GlETPk", desc: "Components ecosystem" },
+                        { name: "React Router", time: "6 jam", link: "https://www.youtube.com/watch?v=Ul3y1LXxzdU", desc: "Navigation & routing" },
+                        { name: "State Management", time: "8 jam", link: "https://www.youtube.com/watch?v=poQXNp9ItL4", desc: "Context API, Redux intro" },
+                        { name: "Styling in React", time: "6 jam", link: "https://www.youtube.com/watch?v=mr15Xzb1Ook", desc: "Tailwind CSS" },
+                        { name: "Project: E-commerce UI", time: "12 jam", link: "https://www.youtube.com/watch?v=tEMrD9t85v4", desc: "Shopping cart app" }
+                    ]
+                },
+                {
+                    week: "Minggu 7-8: Backend Development",
+                    topics: [
+                        { name: "Node.js & Express", time: "14 jam", link: "https://www.youtube.com/watch?v=Oe421EPjeBE", desc: "Build REST APIs" },
+                        { name: "MongoDB & Mongoose", time: "10 jam", link: "https://www.youtube.com/watch?v=ofme2o29ngU", desc: "Database operations" },
+                        { name: "Authentication", time: "8 jam", link: "https://www.youtube.com/watch?v=mbsmsi7l3r4", desc: "JWT, bcrypt" },
+                        { name: "Project: Full Stack Blog", time: "16 jam", link: "https://www.youtube.com/watch?v=xKs2IZZya7c", desc: "MERN stack app" }
+                    ]
+                }
+            ];
+
+            const additionalResources = [
+                { name: "FreeCodeCamp", link: "https://www.freecodecamp.org/", desc: "Platform belajar gratis lengkap" },
+                { name: "Web Programming UNPAS", link: "https://www.youtube.com/@sandhikagalihWPU", desc: "Channel Indo terbaik untuk web dev" },
+                { name: "Programmer Zaman Now", link: "https://www.youtube.com/@ProgrammerZamanNow", desc: "Backend & database Indonesia" },
+                { name: "The Odin Project", link: "https://www.theodinproject.com/", desc: "Curriculum lengkap full stack" },
+                { name: "MDN Web Docs", link: "https://developer.mozilla.org/", desc: "Dokumentasi web development terlengkap" },
+                { name: "Dicoding", link: "https://www.dicoding.com/", desc: "Platform belajar coding Indonesia" },
+                { name: "Roadmap.sh", link: "https://roadmap.sh/", desc: "Visual roadmap untuk semua path" }
+            ];
+
+            const toggleProgress = (week, topic) => {
+                const key = `${week}-${topic}`;
+                setProgress(prev => ({
+                    ...prev,
+                    [key]: !prev[key]
+                }));
+            };
+
+            const getStatus = (week, topic) => {
+                const key = `${week}-${topic}`;
+                return progress[key] || false;
+            };
+
+            const calculateProgress = (roadmap) => {
+                const total = roadmap.reduce((acc, week) => acc + week.topics.length, 0);
+                const completed = roadmap.reduce((acc, week) => {
+                    return acc + week.topics.filter(topic => getStatus(week.week, topic.name)).length;
+                }, 0);
+                return Math.round((completed / total) * 100);
+            };
+
+            const currentRoadmap = activeTab === '30' ? roadmap30 : roadmap60;
+            const progressPercent = calculateProgress(currentRoadmap);
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white p-4 md:p-8">
+                    <div className="max-w-6xl mx-auto">
+                        <div className="text-center mb-8">
+                            <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                                🚀 Roadmap Coding Athenk: Belajar Dari Awal
+                            </h1>
+                            <p className="text-lg text-gray-300 mb-6">
+                                Dari nol sampai siap kerja sebagai Web Developer
+                            </p>
+                            
+                            <div className="flex gap-4 justify-center mb-6">
+                                <button
+                                    onClick={() => setActiveTab('30')}
+                                    className={`px-6 py-3 rounded-lg font-semibold transition-all ${
+                                        activeTab === '30'
+                                            ? 'bg-blue-600 shadow-lg shadow-blue-500/50'
+                                            : 'bg-slate-800 hover:bg-slate-700'
+                                    }`}
+                                >
+                                    30 Hari Intensif
+                                </button>
+                                <button
+                                    onClick={() => setActiveTab('60')}
+                                    className={`px-6 py-3 rounded-lg font-semibold transition-all ${
+                                        activeTab === '60'
+                                            ? 'bg-purple-600 shadow-lg shadow-purple-500/50'
+                                            : 'bg-slate-800 hover:bg-slate-700'
+                                    }`}
+                                >
+                                    60 Hari Solid
+                                </button>
+                            </div>
+
+                            <div className="bg-slate-800 rounded-lg p-4 max-w-md mx-auto">
+                                <div className="flex justify-between mb-2">
+                                    <span className="text-sm text-gray-400">Progress Kamu</span>
+                                    <span className="text-sm font-bold">{progressPercent}%</span>
+                                </div>
+                                <div className="w-full bg-slate-700 rounded-full h-3">
+                                    <div
+                                        className="bg-gradient-to-r from-blue-500 to-purple-500 h-3 rounded-full transition-all duration-500"
+                                        style={{ width: `${progressPercent}%` }}
+                                    />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="space-y-6 mb-8">
+                            {currentRoadmap.map((week, idx) => (
+                                <div key={idx} className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700">
+                                    <h2 className="text-2xl font-bold mb-4 text-blue-400">{week.week}</h2>
+                                    <div className="space-y-3">
+                                        {week.topics.map((topic, topicIdx) => {
+                                            const isCompleted = getStatus(week.week, topic.name);
+                                            return (
+                                                <div
+                                                    key={topicIdx}
+                                                    className={`p-4 rounded-lg border-2 transition-all ${
+                                                        isCompleted
+                                                            ? 'bg-green-900/30 border-green-500'
+                                                            : 'bg-slate-900/50 border-slate-600 hover:border-slate-500'
+                                                    }`}
+                                                >
+                                                    <div className="flex items-start gap-3">
+                                                        <button
+                                                            onClick={() => toggleProgress(week.week, topic.name)}
+                                                            className="mt-1 flex-shrink-0"
+                                                        >
+                                                            {isCompleted ? <CheckCircle2 /> : <Circle />}
+                                                        </button>
+                                                        <div className="flex-1">
+                                                            <div className="flex flex-wrap items-center gap-2 mb-1">
+                                                                <h3 className={`font-semibold text-lg ${isCompleted ? 'text-green-300' : 'text-white'}`}>
+                                                                    {topic.name}
+                                                                </h3>
+                                                                <span className="flex items-center gap-1 text-sm text-gray-400">
+                                                                    <Clock />
+                                                                    {topic.time}
+                                                                </span>
+                                                            </div>
+                                                            <p className="text-gray-400 text-sm mb-2">{topic.desc}</p>
+                                                            <a
+                                                                href={topic.link}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                className="inline-flex items-center gap-1 text-blue-400 hover:text-blue-300 text-sm"
+                                                            >
+                                                                <ExternalLink />
+                                                                Buka Materi
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="bg-gradient-to-r from-blue-900/50 to-purple-900/50 rounded-xl p-6 border border-blue-500/30 mb-8">
+                            <h2 className="text-2xl font-bold mb-4 text-yellow-400">📚 Sumber Belajar Tambahan</h2>
+                            <div className="grid md:grid-cols-2 gap-3">
+                                {additionalResources.map((resource, idx) => (
+                                    <a
+                                        key={idx}
+                                        href={resource.link}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="p-4 bg-slate-900/50 rounded-lg border border-slate-700 hover:border-blue-500 transition-all group"
+                                    >
+                                        <h3 className="font-semibold text-blue-300 group-hover:text-blue-200 mb-1">
+                                            {resource.name}
+                                        </h3>
+                                        <p className="text-sm text-gray-400">{resource.desc}</p>
+                                    </a>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700">
+                            <h2 className="text-2xl font-bold mb-4 text-purple-400">💡 Tips Sukses Belajar</h2>
+                            <ul className="space-y-3 text-gray-300">
+                                <li className="flex gap-2">
+                                    <span className="text-yellow-400">🔥</span>
+                                    <span><strong>Konsisten lebih penting dari cepat:</strong> Belajar 2-3 jam setiap hari lebih baik daripada 12 jam sekali seminggu</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-yellow-400">💪</span>
+                                    <span><strong>Practice, practice, practice:</strong> Jangan cuma nonton, coding langsung bareng tutorial</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-yellow-400">🎯</span>
+                                    <span><strong>Build projects:</strong> Setelah belajar konsep, langsung bikin project kecil buat praktik</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-yellow-400">🤝</span>
+                                    <span><strong>Join komunitas:</strong> Gabung Discord/Telegram komunitas programmer Indonesia buat tanya-tanya</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-yellow-400">📝</span>
+                                    <span><strong>Dokumentasi portfolio:</strong> Upload semua project ke GitHub, ini jadi portofolio buat cari kerja</span>
+                                </li>
+                                <li className="flex gap-2">
+                                    <span className="text-yellow-400">🎓</span>
+                                    <span><strong>Sertifikat gratis:</strong> Ambil sertifikat dari FreeCodeCamp, Dicoding, atau Google Digital Garage</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div className="mt-8 text-center text-gray-400 text-sm">
+                            <p>Progress kamu tersimpan otomatis. Tetap semangat belajar! 🚀</p>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        ReactDOM.render(<CodingRoadmap />, document.getElementById('root'));
+    </script>
+</body>
+</html>
